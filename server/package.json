@@ -1,5 +1,5 @@
 {
-  "name": "myriad-task-server",
+  "name": "myraid-task-server",
   "version": "1.0.0",
   "description": "Production-ready Task Management API",
   "main": "server.js",

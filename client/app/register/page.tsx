@@ -46,7 +46,7 @@ export default function RegisterPage() {
             </svg>
           </div>
           <h1 className="text-2xl font-heading font-bold text-ink-primary">Create your account</h1>
-          <p className="text-ink-secondary text-sm mt-1">Start managing tasks with Myriad</p>
+          <p className="text-ink-secondary text-sm mt-1">Start managing tasks with Myraid</p>
         </div>
 
         <div className="card">

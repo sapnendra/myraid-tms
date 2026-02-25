@@ -1,4 +1,4 @@
-# Myriad – Task Management Application
+# Myraid – Task Management Application
 
 > Production-grade, full-stack task manager built for a technical assessment.  
 > Stack: Node.js · Express · MongoDB · Next.js 14 · TypeScript · TailwindCSS
@@ -22,7 +22,7 @@
 
 ## 1. Project Overview
 
-Myriad is a SaaS-grade task management platform with:
+Myraid is a SaaS-grade task management platform with:
 
 - Secure JWT authentication stored in HTTP-only cookies
 - AES-256-CBC encryption of sensitive task data at rest

@@ -9,6 +9,7 @@
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
+import { AppInitSkeleton } from '@/components/Skeleton';
 
 export default function AuthCallbackPage() {
   const { isInitialising, isAuthenticated } = useAuth();
@@ -24,12 +25,5 @@ export default function AuthCallbackPage() {
     }
   }, [isInitialising, isAuthenticated, router]);
 
-  return (
-    <main className="min-h-screen bg-surface flex items-center justify-center">
-      <div className="flex flex-col items-center gap-4">
-        <div className="w-12 h-12 rounded-xl bg-brand-500 animate-pulse" />
-        <p className="text-ink-secondary text-sm">Signing you in…</p>
-      </div>
-    </main>
-  );
+  return <AppInitSkeleton />;
 }

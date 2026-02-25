@@ -8,6 +8,7 @@ import { useRouter } from 'next/navigation';
 import toast from 'react-hot-toast';
 import { authApi } from '@/lib/api';
 import type { User } from '@/lib/types';
+import { AppInitSkeleton } from '@/components/Skeleton';
 
 interface AuthContextType {
   user: User | null;
@@ -63,7 +64,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     try {
       const res = await authApi.register({ name, email, password });
       setUser(res.data.data?.user ?? null);
-      toast.success('Account created! Welcome to Myriad.');
+      toast.success('Account created! Welcome to Myraid.');
       router.push('/dashboard');
     } finally {
       setIsLoading(false);
@@ -84,14 +85,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   }, [router]);
 
   if (isInitialising) {
-    return (
-      <div className="min-h-screen bg-surface flex items-center justify-center">
-        <div className="flex flex-col items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-brand-500 animate-pulse" />
-          <p className="text-ink-secondary text-sm">Loading…</p>
-        </div>
-      </div>
-    );
+    return <AppInitSkeleton />;
   }
 
   return (

@@ -51,7 +51,7 @@ export default function LoginPage() {
             </svg>
           </div>
           <h1 className="text-2xl font-heading font-bold text-ink-primary">Welcome back</h1>
-          <p className="text-ink-secondary text-sm mt-1">Sign in to your Myriad workspace</p>
+          <p className="text-ink-secondary text-sm mt-1">Sign in to your Myraid workspace</p>
         </div>
 
         <div className="card">

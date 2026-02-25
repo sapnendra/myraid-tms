@@ -17,9 +17,13 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: 'Myriad – Task Management',
+  title: 'Myraid – Task Management',
   description: 'A production-grade task management application.',
   robots: 'noindex',
+  icons: {
+    icon: '/icon.svg',
+    shortcut: '/icon.svg',
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

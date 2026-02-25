@@ -7,7 +7,7 @@ import TaskModal from '@/components/TaskModal';
 import Pagination from '@/components/Pagination';
 import SearchInput from '@/components/SearchInput';
 import StatusFilter from '@/components/StatusFilter';
-import LoadingSpinner from '@/components/LoadingSpinner';
+import { TaskCardSkeleton } from '@/components/Skeleton';
 import { useTasks } from '@/hooks/useTasks';
 import { Task } from '@/lib/types';
 
@@ -77,8 +77,10 @@ export default function DashboardPage() {
 
         {/* Content */}
         {isLoading ? (
-          <div className="flex justify-center py-24">
-            <LoadingSpinner size="lg" />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {Array.from({ length: 6 }).map((_, i) => (
+              <TaskCardSkeleton key={i} />
+            ))}
           </div>
         ) : error ? (
           <div className="text-center py-24">

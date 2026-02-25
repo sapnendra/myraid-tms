@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <!-- Background rounded square -->
+  <rect width="32" height="32" rx="8" fill="#3457D5"/>
+
+  <!-- Clipboard body -->
+  <rect x="8" y="10" width="16" height="14" rx="2" fill="#ffffff" fill-opacity="0.15"/>
+  <rect x="8" y="10" width="16" height="14" rx="2" stroke="#ffffff" stroke-width="1.5"/>
+
+  <!-- Clipboard top clip -->
+  <rect x="13" y="8" width="6" height="4" rx="1.5" fill="#3457D5" stroke="#ffffff" stroke-width="1.5"/>
+
+  <!-- Check mark line 1 (short, left) -->
+  <path d="M12 16.5 L14.5 19" stroke="#ffffff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Check mark line 2 (long, right) -->
+  <path d="M14.5 19 L20 13.5" stroke="#ffffff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
