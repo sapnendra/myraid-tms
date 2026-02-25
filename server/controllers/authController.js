@@ -56,11 +56,20 @@ const login = asyncWrapper(async (req, res) => {
 
 /* ─── POST /api/v1/auth/logout ───────────────────────────────────────────── */
 const logout = asyncWrapper(async (req, res) => {
-  if (req.user?.userId) {
-    await authService.logout(req.user.userId);
+  // Best-effort: try to invalidate the refresh token if we can decode the cookie
+  try {
+    const { verifyAccessToken } = require('../utils/jwt');
+    const token = req.cookies?.accessToken;
+    if (token) {
+      const decoded = verifyAccessToken(token);
+      await authService.logout(decoded.userId);
+    }
+  } catch {
+    // Ignore — always clear cookies regardless
   }
 
-  const clearOptions = cookieOptions(IS_PROD, IS_PROD && COOKIE_DOMAIN ? COOKIE_DOMAIN : undefined);
+  const domain = IS_PROD && COOKIE_DOMAIN ? COOKIE_DOMAIN : undefined;
+  const clearOptions = cookieOptions(IS_PROD, domain);
   res.clearCookie('accessToken', clearOptions);
   res.clearCookie('refreshToken', clearOptions);
 

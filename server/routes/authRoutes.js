@@ -10,7 +10,7 @@ const { registerRules, loginRules } = require('../validators/authValidator');
 
 router.post('/register', authRateLimiter, registerRules, validate, authController.register);
 router.post('/login', authRateLimiter, loginRules, validate, authController.login);
-router.post('/logout', authenticate, authController.logout);
+router.post('/logout', authController.logout); // No authenticate — always allow clearing cookies
 router.get('/me', authenticate, authController.getMe);
 
 // Google OAuth

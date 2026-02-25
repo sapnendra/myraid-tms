@@ -285,6 +285,7 @@ OAuth callback handled by Passport. Sets auth cookies and redirects to `FRONTEND
 | `RATE_LIMIT_WINDOW_MS` | No | Rate limit window in ms (default: 900000) |
 | `RATE_LIMIT_MAX` | No | Global max requests per window (default: 100) |
 | `AUTH_RATE_LIMIT_MAX` | No | Auth max requests per window (default: 10) |
+| `COOKIE_DOMAIN` | No | Domain for auth cookies (default: `localhost`) |
 
 ### Frontend (`client/.env.local`)
 

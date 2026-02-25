@@ -80,9 +80,10 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     }
     setUser(null);
     toast.success('Signed out.');
-    router.push('/login');
-    setIsLoading(false);
-  }, [router]);
+    // Hard redirect so the proxy re-evaluates with the cleared cookie,
+    // rather than router.push which can be intercepted by cached state.
+    window.location.href = '/login';
+  }, []);
 
   if (isInitialising) {
     return <AppInitSkeleton />;
