@@ -1,7 +1,7 @@
 'use client';
 
 import { useAuth } from '@/context/AuthContext';
-import LoadingSpinner from './LoadingSpinner';
+import LoadingSpinner from '@/components/LoadingSpinner';
 
 export default function Navbar() {
   const { user, logout, isLoading } = useAuth();
@@ -24,11 +24,19 @@ export default function Navbar() {
         <div className="flex items-center gap-3">
           {user && (
             <div className="hidden sm:flex items-center gap-2">
-              <div className="w-7 h-7 rounded-full bg-brand-700 flex items-center justify-center text-xs font-semibold text-brand-200">
-                {user.name.charAt(0).toUpperCase()}
-              </div>
+              {user.avatar ? (
+                <img
+                  src={user.avatar}
+                  alt={user.name ?? 'User'}
+                  className="w-7 h-7 rounded-full object-cover"
+                />
+              ) : (
+                <div className="w-7 h-7 rounded-full bg-brand-700 flex items-center justify-center text-xs font-semibold text-brand-200">
+                  {(user.name ?? user.email ?? '?').charAt(0).toUpperCase()}
+                </div>
+              )}
               <span className="text-ink-secondary text-sm font-medium max-w-[140px] truncate">
-                {user.name}
+                {user.name ?? user.email}
               </span>
             </div>
           )}

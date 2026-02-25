@@ -4,7 +4,7 @@ import { useState, FormEvent, useEffect, useRef } from 'react';
 import toast from 'react-hot-toast';
 import { tasksApi } from '@/lib/api';
 import type { Task, TaskStatus } from '@/lib/types';
-import LoadingSpinner from './LoadingSpinner';
+import LoadingSpinner from '@/components/LoadingSpinner';
 
 interface TaskModalProps {
   task: Task | null; // null → create mode, non-null → edit mode

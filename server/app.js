@@ -7,6 +7,7 @@ const helmet = require('helmet');
 const cors = require('cors');
 const cookieParser = require('cookie-parser');
 const morgan = require('morgan');
+const passport = require('passport');
 
 const { FRONTEND_URL, NODE_ENV } = require('./config/env');
 const apiRoutes = require('./routes');
@@ -52,6 +53,9 @@ app.use(
 app.use(express.json({ limit: '10kb' })); // Guard against oversized payloads
 app.use(express.urlencoded({ extended: true, limit: '10kb' }));
 app.use(cookieParser());
+
+/* ─── Passport (session-less) ────────────────────────────────────────────── */
+app.use(passport.initialize());
 
 /* ─── HTTP Request Logging ───────────────────────────────────────────────── */
 if (NODE_ENV !== 'test') {

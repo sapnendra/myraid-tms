@@ -7,6 +7,8 @@ export interface User {
   name: string;
   email: string;
   role: 'user' | 'admin';
+  avatar?: string | null;
+  authProvider?: 'local' | 'google';
   createdAt: string;
   updatedAt: string;
 }

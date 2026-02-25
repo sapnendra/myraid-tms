@@ -13,4 +13,8 @@ router.post('/login', authRateLimiter, loginRules, validate, authController.logi
 router.post('/logout', authenticate, authController.logout);
 router.get('/me', authenticate, authController.getMe);
 
+// Google OAuth
+router.get('/google', authController.googleAuth);
+router.get('/google/callback', ...authController.googleCallback);
+
 module.exports = router;

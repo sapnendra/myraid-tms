@@ -13,7 +13,7 @@ import type { NextRequest } from 'next/server';
 const AUTH_PAGES = ['/login', '/register'];
 const PROTECTED_PAGES = ['/dashboard'];
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const accessToken = request.cookies.get('accessToken')?.value;
   const isAuthenticated = Boolean(accessToken);

@@ -65,4 +65,19 @@ const logout = async (userId) => {
   await User.findByIdAndUpdate(userId, { refreshToken: null });
 };
 
-module.exports = { register, login, logout };
+/**
+ * Issue tokens for an OAuth-authenticated user (already created/found by Passport).
+ * @param {import('../models/User')} user
+ * @returns {{ user, accessToken, refreshToken }}
+ */
+const googleAuth = async (user) => {
+  const accessToken = generateAccessToken(user._id.toString());
+  const refreshToken = generateRefreshToken(user._id.toString());
+
+  user.refreshToken = refreshToken;
+  await user.save();
+
+  return { user, accessToken, refreshToken };
+};
+
+module.exports = { register, login, logout, googleAuth };

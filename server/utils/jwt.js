@@ -42,7 +42,7 @@ const verifyRefreshToken = (token) => jwt.verify(token, REFRESH_TOKEN_SECRET);
 const cookieOptions = (isProduction) => ({
   httpOnly: true,
   secure: isProduction,
-  sameSite: 'strict',
+  sameSite: 'lax',
   path: '/',
 });
 

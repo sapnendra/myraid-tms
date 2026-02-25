@@ -37,7 +37,10 @@ module.exports = {
   ENCRYPTION_KEY: process.env.ENCRYPTION_KEY,
   ENCRYPTION_IV: process.env.ENCRYPTION_IV,
   FRONTEND_URL: process.env.FRONTEND_URL || 'http://localhost:3000',
+  SERVER_URL: process.env.SERVER_URL || 'http://localhost:5000',
   RATE_LIMIT_WINDOW_MS: parseInt(process.env.RATE_LIMIT_WINDOW_MS, 10) || 900000,
   RATE_LIMIT_MAX: parseInt(process.env.RATE_LIMIT_MAX, 10) || 100,
   AUTH_RATE_LIMIT_MAX: parseInt(process.env.AUTH_RATE_LIMIT_MAX, 10) || 10,
+  GOOGLE_CLIENT_ID: process.env.GOOGLE_CLIENT_ID || '',
+  GOOGLE_CLIENT_SECRET: process.env.GOOGLE_CLIENT_SECRET || '',
 };

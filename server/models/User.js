@@ -26,9 +26,22 @@ const userSchema = new mongoose.Schema(
     },
     password: {
       type: String,
-      required: [true, 'Password is required'],
+      // Not required for OAuth users
       minlength: [8, 'Password must be at least 8 characters'],
       select: false, // Never returned in queries by default
+    },
+    googleId: {
+      type: String,
+      select: false,
+    },
+    avatar: {
+      type: String,
+      default: null,
+    },
+    authProvider: {
+      type: String,
+      enum: ['local', 'google'],
+      default: 'local',
     },
     role: {
       type: String,
@@ -60,13 +73,14 @@ const userSchema = new mongoose.Schema(
 
 /* ─── Pre-save: hash password ────────────────────────────────────────────── */
 userSchema.pre('save', async function (next) {
-  if (!this.isModified('password')) return next();
+  if (!this.isModified('password') || !this.password) return next();
   this.password = await bcrypt.hash(this.password, 12);
   next();
 });
 
 /* ─── Instance method: verify password ───────────────────────────────────── */
 userSchema.methods.comparePassword = async function (candidatePassword) {
+  if (!this.password) return false;
   return bcrypt.compare(candidatePassword, this.password);
 };
 

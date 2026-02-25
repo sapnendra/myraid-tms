@@ -12,10 +12,12 @@ import type { User } from '@/lib/types';
 interface AuthContextType {
   user: User | null;
   isLoading: boolean;
+  isInitialising: boolean;
   isAuthenticated: boolean;
   login: (email: string, password: string) => Promise<void>;
   register: (name: string, email: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
+  refreshUser: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | null>(null);
@@ -33,6 +35,15 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       .then((res) => setUser(res.data.data?.user ?? null))
       .catch(() => setUser(null))
       .finally(() => setIsInitialising(false));
+  }, []);
+
+  const refreshUser = useCallback(async () => {
+    try {
+      const res = await authApi.me();
+      setUser(res.data.data?.user ?? null);
+    } catch {
+      setUser(null);
+    }
   }, []);
 
   const login = useCallback(async (email: string, password: string) => {
@@ -85,7 +96,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
   return (
     <AuthContext.Provider
-      value={{ user, isLoading, isAuthenticated: !!user, login, register, logout }}
+      value={{ user, isLoading, isInitialising, isAuthenticated: !!user, login, register, logout, refreshUser }}
     >
       {children}
     </AuthContext.Provider>

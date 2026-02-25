@@ -2,11 +2,13 @@
  * authController.js – Handles HTTP concerns for authentication.
  * Delegates business logic to authService.
  */
+const passport = require('passport');
+require('../config/passport'); // register strategy
 const authService = require('../services/authService');
 const { sendSuccess } = require('../utils/responseFormatter');
 const asyncWrapper = require('../utils/asyncWrapper');
 const { cookieOptions } = require('../utils/jwt');
-const { NODE_ENV } = require('../config/env');
+const { NODE_ENV, FRONTEND_URL } = require('../config/env');
 
 const IS_PROD = NODE_ENV === 'production';
 
@@ -65,8 +67,29 @@ const logout = asyncWrapper(async (req, res) => {
 });
 
 /* ─── GET /api/v1/auth/me ────────────────────────────────────────────────── */
+const User = require('../models/User');
+
 const getMe = asyncWrapper(async (req, res) => {
-  sendSuccess(res, { data: { user: req.user } });
+  const user = await User.findById(req.user.userId).select('name email role avatar authProvider createdAt updatedAt');
+  sendSuccess(res, { data: { user } });
 });
 
-module.exports = { register, login, logout, getMe };
+/* ─── GET /api/v1/auth/google ────────────────────────────────────────────── */
+const googleAuth = passport.authenticate('google', {
+  scope: ['profile', 'email'],
+  session: false,
+});
+
+/* ─── GET /api/v1/auth/google/callback ───────────────────────────────────── */
+const googleCallback = [
+  passport.authenticate('google', { session: false, failureRedirect: `${FRONTEND_URL}/login?error=google_auth_failed` }),
+  asyncWrapper(async (req, res) => {
+    const { accessToken, refreshToken } = await authService.googleAuth(req.user);
+
+    setAuthCookies(res, accessToken, refreshToken);
+
+    res.redirect(`${FRONTEND_URL}/auth/callback`);
+  }),
+];
+
+module.exports = { register, login, logout, getMe, googleAuth, googleCallback };
