@@ -8,20 +8,21 @@ const authService = require('../services/authService');
 const { sendSuccess } = require('../utils/responseFormatter');
 const asyncWrapper = require('../utils/asyncWrapper');
 const { cookieOptions } = require('../utils/jwt');
-const { NODE_ENV, FRONTEND_URL } = require('../config/env');
+const { NODE_ENV, FRONTEND_URL, COOKIE_DOMAIN } = require('../config/env');
 
 const IS_PROD = NODE_ENV === 'production';
 
-/* ─── Token cookie helper ────────────────────────────────────────────────── */
+/* ─── Token cookie helper ──────────────────────────────────────────── */
 const setAuthCookies = (res, accessToken, refreshToken) => {
+  const domain = IS_PROD && COOKIE_DOMAIN ? COOKIE_DOMAIN : undefined;
   // Access token: 15 min
   res.cookie('accessToken', accessToken, {
-    ...cookieOptions(IS_PROD),
+    ...cookieOptions(IS_PROD, domain),
     maxAge: 15 * 60 * 1000,
   });
   // Refresh token: 7 days
   res.cookie('refreshToken', refreshToken, {
-    ...cookieOptions(IS_PROD),
+    ...cookieOptions(IS_PROD, domain),
     maxAge: 7 * 24 * 60 * 60 * 1000,
   });
 };
@@ -59,7 +60,7 @@ const logout = asyncWrapper(async (req, res) => {
     await authService.logout(req.user.userId);
   }
 
-  const clearOptions = cookieOptions(IS_PROD);
+  const clearOptions = cookieOptions(IS_PROD, IS_PROD && COOKIE_DOMAIN ? COOKIE_DOMAIN : undefined);
   res.clearCookie('accessToken', clearOptions);
   res.clearCookie('refreshToken', clearOptions);
 

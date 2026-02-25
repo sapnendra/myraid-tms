@@ -38,6 +38,9 @@ module.exports = {
   ENCRYPTION_IV: process.env.ENCRYPTION_IV,
   FRONTEND_URL: process.env.FRONTEND_URL || 'http://localhost:3000',
   SERVER_URL: process.env.SERVER_URL || 'http://localhost:5000',
+  // Set to parent domain (e.g. .sapnendra.tech) in production so all
+  // subdomains share the auth cookie. Leave empty for local development.
+  COOKIE_DOMAIN: process.env.COOKIE_DOMAIN || '',
   RATE_LIMIT_WINDOW_MS: parseInt(process.env.RATE_LIMIT_WINDOW_MS, 10) || 900000,
   RATE_LIMIT_MAX: parseInt(process.env.RATE_LIMIT_MAX, 10) || 100,
   AUTH_RATE_LIMIT_MAX: parseInt(process.env.AUTH_RATE_LIMIT_MAX, 10) || 10,

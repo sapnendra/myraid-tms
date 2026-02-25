@@ -38,12 +38,15 @@ const verifyRefreshToken = (token) => jwt.verify(token, REFRESH_TOKEN_SECRET);
 /**
  * Cookie options shared between access-token and logout flows.
  * Secure=true only in production to allow HTTP dev testing.
+ * domain: set to parent domain in production (e.g. .sapnendra.tech) so all
+ * subdomains share the cookie and Next.js Edge proxy can read it.
  */
-const cookieOptions = (isProduction) => ({
+const cookieOptions = (isProduction, domain) => ({
   httpOnly: true,
   secure: isProduction,
-  sameSite: 'lax',
+  sameSite: isProduction ? 'none' : 'lax',
   path: '/',
+  ...(domain ? { domain } : {}),
 });
 
 module.exports = {
